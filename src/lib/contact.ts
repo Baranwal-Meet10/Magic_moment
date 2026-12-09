@@ -1,10 +1,9 @@
 import { Bug, Heart, Lightbulb } from "lucide-react";
 
-// TODO: Replace "TODO" with your real X (Twitter) handle (without the @).
-const X_HANDLE = "TODO";
+const LINKEDIN_URL = "https://www.linkedin.com/in/meet-barnwal-153aba315/";
 
 export const CONTACT_CONFIG = {
-  xHandle: X_HANDLE,
+  linkedinUrl: LINKEDIN_URL,
   email: "barnwalmeet2@gmail.com",
 } as const;
 
@@ -17,7 +16,7 @@ export const CONTACT_CARDS = [
   {
     title: "Report a bug",
     description:
-      "Tell me which page, what you did, and what happened. Please don't send private files; describe them instead.",
+      "Tell me which part, what you did, and what happened. Please don't send private files; describe them instead.",
     subject: "Bug report",
     icon: Bug,
   },
