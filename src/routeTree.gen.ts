@@ -17,12 +17,12 @@ import { Route as GSlugRouteImport } from './routes/g.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
-  path: '/',
+  path: '/'
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
-  path: '/contact',
+  path: '/contact'
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateRoute = CreateRouteImport.update({
