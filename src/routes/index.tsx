@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Gift, Sparkles, Link2 } from "lucide-react";
+import { Gift, Sparkles, Link2, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -21,7 +21,7 @@ function Landing() {
         </Link>
       </nav>
 
-      <section className="mx-auto max-w-4xl px-6 pt-16 pb-24 text-center">
+      <section className="mx-auto max-w-4xl px-6 pt-16 pb-28 text-center sm:pb-24">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-soft">
           <Sparkles className="h-3.5 w-3.5 text-accent" />
           Free · No account needed
@@ -76,6 +76,14 @@ function Landing() {
           ))}
         </div>
       </section>
+
+      <Link
+        to="/contact"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-card/95 px-4 py-2.5 text-sm font-medium text-foreground shadow-soft backdrop-blur-sm transition-transform hover:scale-105 hover:border-primary/40 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:scale-100 sm:bottom-6 sm:left-6"
+      >
+        <MessageCircle className="h-4 w-4 text-primary" aria-hidden="true" />
+        <span>Contact</span>
+      </Link>
     </main>
   );
 }

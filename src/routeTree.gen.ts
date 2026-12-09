@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as GSlugRouteImport } from './routes/g.$slug'
@@ -17,6 +18,11 @@ import { Route as GSlugRouteImport } from './routes/g.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateRoute = CreateRouteImport.update({
@@ -37,12 +43,14 @@ const GSlugRoute = GSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/g/$slug': typeof GSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/g/$slug': typeof GSlugRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/create': typeof CreateRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/g/$slug': typeof GSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/create' | '/sitemap.xml' | '/g/$slug'
+  fullPaths: '/' | '/contact' | '/create' | '/sitemap.xml' | '/g/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/create' | '/sitemap.xml' | '/g/$slug'
-  id: '__root__' | '/' | '/create' | '/sitemap.xml' | '/g/$slug'
+  to: '/' | '/contact' | '/create' | '/sitemap.xml' | '/g/$slug'
+  id: '__root__' | '/' | '/contact' | '/create' | '/sitemap.xml' | '/g/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
   CreateRoute: typeof CreateRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   GSlugRoute: typeof GSlugRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/create': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
   CreateRoute: CreateRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   GSlugRoute: GSlugRoute,
