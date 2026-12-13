@@ -2,17 +2,27 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Gift, Mail } from "lucide-react";
 
 import { CONTACT_CARDS, CONTACT_CONFIG, buildMailtoHref } from "@/lib/contact";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Contact · GiftLink" },
+      { title: "Contact GiftLink — Report a Bug or Say Hi" },
       {
         name: "description",
-        content: "Reach out on LinkedIn or by email to report a bug, request a feature, or say hi.",
+        content:
+          "Reach out to the GiftLink team on LinkedIn or by email to report a bug, request a feature, or just say hello.",
       },
+      { property: "og:title", content: "Contact GiftLink — Report a Bug or Say Hi" },
+      {
+        property: "og:description",
+        content:
+          "Reach out to the GiftLink team on LinkedIn or by email to report a bug, request a feature, or just say hello.",
+      },
+      { property: "og:url", content: `${SITE_URL}/contact` },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
   }),
 });
 

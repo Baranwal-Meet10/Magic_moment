@@ -1,8 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Gift, Sparkles, Link2, MessageCircle } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   component: Landing,
+  head: () => ({
+    meta: [
+      { title: "GiftLink — Send a Digital Gift Worth Unwrapping" },
+      {
+        name: "description",
+        content:
+          "Wrap a heartfelt message and photos into a private gift link. Send it to anyone, and they tap to unwrap it. One moment, one memory.",
+      },
+      { property: "og:title", content: "GiftLink — Send a Digital Gift Worth Unwrapping" },
+      {
+        property: "og:description",
+        content:
+          "Wrap a heartfelt message and photos into a private gift link. Send it to anyone, and they tap to unwrap it. One moment, one memory.",
+      },
+      { property: "og:url", content: `${SITE_URL}/` },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+  }),
 });
 
 function Landing() {

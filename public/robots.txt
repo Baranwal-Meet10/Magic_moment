@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /g/
+
+Sitemap: https://gift-link.app/sitemap.xml
