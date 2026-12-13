@@ -21,17 +21,26 @@ import { ThemeDrawer } from "@/components/theme-drawer";
 import { MobileButton, MobileGiftBox } from "@/components/mobile-touch";
 import { logDevError, parseSupabaseError } from "@/lib/dev-logger";
 import { WrappingLoaderOverlay } from "@/components/wrapping-loader";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/create")({
   component: CreatePage,
   head: () => ({
     meta: [
-      { title: "Create a gift · GiftLink" },
+      { title: "Create a Digital Gift Link · GiftLink" },
       {
         name: "description",
+        content:
+          "Write a message, pick a beautiful theme, add a photo, and get a private link to share. Create a personal digital gift in under a minute.",
+      },
+      { property: "og:title", content: "Create a Digital Gift Link · GiftLink" },
+      {
+        property: "og:description",
         content: "Write a message, pick a beautiful theme, add a photo, and get a private link to share.",
       },
+      { property: "og:url", content: `${SITE_URL}/create` },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/create` }],
   }),
 });
 
