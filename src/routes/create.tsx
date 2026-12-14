@@ -39,6 +39,11 @@ export const Route = createFileRoute("/create")({
         content: "Write a message, pick a beautiful theme, add a photo, and get a private link to share.",
       },
       { property: "og:url", content: `${SITE_URL}/create` },
+      { name: "twitter:title", content: "Create a Digital Gift Link · GiftLink" },
+      {
+        name: "twitter:description",
+        content: "Write a message, pick a beautiful theme, add a photo, and get a private link to share.",
+      },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/create` }],
   }),

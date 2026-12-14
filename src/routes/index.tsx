@@ -19,6 +19,12 @@ export const Route = createFileRoute("/")({
           "Wrap a heartfelt message and photos into a private gift link. Send it to anyone, and they tap to unwrap it. One moment, one memory.",
       },
       { property: "og:url", content: `${SITE_URL}/` },
+      { name: "twitter:title", content: "GiftLink — Send a Digital Gift Worth Unwrapping" },
+      {
+        name: "twitter:description",
+        content:
+          "Wrap a heartfelt message and photos into a private gift link. Send it to anyone, and they tap to unwrap it. One moment, one memory.",
+      },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),

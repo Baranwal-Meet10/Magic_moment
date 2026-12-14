@@ -21,6 +21,7 @@ import { getGiftImageUrls } from "@/lib/gift-images.functions";
 import { getThemeConfig } from "@/lib/theme";
 import { MobileGiftBox, MobileButton } from "@/components/mobile-touch";
 import { logDevError, parseSupabaseError } from "@/lib/dev-logger";
+import { SITE_URL } from "@/lib/site";
 
 type GiftMeta = {
   slug: string;
@@ -48,32 +49,29 @@ export const Route = createFileRoute("/g/$slug")({
     return { gift: row as unknown as GiftMeta };
   },
 
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     // Escape HTML entities to prevent meta-tag injection via creator_name
     const escapeHtml = (str: string) =>
       str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const safeName = loaderData?.gift?.creator_name
       ? escapeHtml(loaderData.gift.creator_name)
       : null;
+    const pageTitle = safeName
+      ? `A gift from ${safeName} · GiftLink`
+      : "You have a gift · GiftLink";
 
     return {
       meta: loaderData?.gift
         ? [
-          {
-            title: safeName
-              ? `A gift from ${safeName} · GiftLink`
-              : "You have a gift · GiftLink",
-          },
-          { name: "description", content: "Tap to unwrap your GiftLink." },
-          {
-            property: "og:title",
-            content: safeName
-              ? `A gift from ${safeName}`
-              : "You have a gift",
-          },
-          { property: "og:description", content: "Tap to unwrap it." },
-          { name: "robots", content: "noindex" },
-        ]
+            { title: pageTitle },
+            { name: "description", content: "Tap to unwrap your GiftLink." },
+            { property: "og:title", content: pageTitle },
+            { property: "og:description", content: "Tap to unwrap your GiftLink." },
+            { property: "og:image", content: `${SITE_URL}/og-image.jpg?v=1` },
+            { property: "og:url", content: `${SITE_URL}/g/${params.slug}` },
+            { name: "twitter:card", content: "summary_large_image" },
+            { name: "robots", content: "noindex" },
+          ]
         : [],
     };
   },

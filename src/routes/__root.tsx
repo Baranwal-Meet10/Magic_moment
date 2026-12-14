@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SITE_URL } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -90,7 +91,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Wrap a message and photos into a private link. Tap to unwrap.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "GiftLink" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg?v=1` },
+      { property: "og:image:width", content: "1401" },
+      { property: "og:image:height", content: "736" },
+      { property: "og:image:alt", content: "GiftLink: a gift worth unwrapping" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg?v=1` },
     ],
     links: [
       {
